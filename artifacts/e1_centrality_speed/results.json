@@ -1,0 +1,126 @@
+{
+  "real_ast": {
+    "benign": {
+      "n_files": 51,
+      "nodes_mean": 162.0,
+      "nodes_max": 922,
+      "nx_centrality_mean_s": 0.0966897392166121,
+      "nx_centrality_max_s": 1.4975705000106245,
+      "tree_centrality_mean_s": 0.00011938234663331041,
+      "tree_centrality_max_s": 0.0003562999190762639,
+      "parse_mean_s": 0.0023871549044498334,
+      "lmoments_mean_s": 9.936275070204454e-05
+    },
+    "malicious": {
+      "n_files": 86,
+      "nodes_mean": 6.988372093023256,
+      "nodes_max": 330,
+      "nx_centrality_mean_s": 0.0019264209306214092,
+      "nx_centrality_max_s": 0.15901830000802875,
+      "tree_centrality_mean_s": 3.4481385820220374e-05,
+      "tree_centrality_max_s": 0.00016820000018924475,
+      "parse_mean_s": 0.0003628999950515843,
+      "lmoments_mean_s": 1.325116893493159e-05
+    }
+  },
+  "real_ast_total_centrality_s": {
+    "networkx": 5.0968489000806585,
+    "tree": 0.009053898858837783,
+    "speedup": 562.9451995816665
+  },
+  "synthetic": [
+    {
+      "n_nodes": 100,
+      "tree_s": 3.6199926398694515e-05,
+      "networkx_exact_s": 0.014186999993398786,
+      "networkx_approx_k100_s": 0.020842499914579093,
+      "max_abs_diff_exact_vs_tree": 5.551115123125783e-17,
+      "betweenness_l1_rel_err_approx": 0.0003506329917859943,
+      "betweenness_t3_abs_err_approx": 0.0001583602223728109
+    },
+    {
+      "n_nodes": 300,
+      "tree_s": 0.00026730005629360676,
+      "networkx_exact_s": 0.13827680004760623,
+      "networkx_approx_k100_s": 0.05477779998909682,
+      "max_abs_diff_exact_vs_tree": 1.1102230246251565e-16,
+      "betweenness_l1_rel_err_approx": 0.0003029588964459367,
+      "betweenness_t3_abs_err_approx": 0.0017698355888825512
+    },
+    {
+      "n_nodes": 1000,
+      "tree_s": 0.00034280004911124706,
+      "networkx_exact_s": 2.1727688000537455,
+      "networkx_approx_k100_s": 0.5096874999580905,
+      "max_abs_diff_exact_vs_tree": 5.551115123125783e-17,
+      "betweenness_l1_rel_err_approx": 0.00011995654334858288,
+      "betweenness_t3_abs_err_approx": 0.006456399397142154
+    },
+    {
+      "n_nodes": 3000,
+      "tree_s": 0.000810900004580617,
+      "networkx_exact_s": 25.393742299987935,
+      "networkx_approx_k100_s": 4.096621799981222,
+      "max_abs_diff_exact_vs_tree": 1.1102230246251565e-16,
+      "betweenness_l1_rel_err_approx": 0.011484838091522292,
+      "betweenness_t3_abs_err_approx": 0.001771778408570679
+    },
+    {
+      "n_nodes": 10000,
+      "tree_s": 0.004893500008620322,
+      "networkx_exact_s": 278.673910100013,
+      "networkx_approx_k100_s": 28.917459800024517,
+      "max_abs_diff_exact_vs_tree": 1.1102230246251565e-16,
+      "betweenness_l1_rel_err_approx": 0.01278164260596982,
+      "betweenness_t3_abs_err_approx": 0.002058307194026443
+    },
+    {
+      "n_nodes": 30000,
+      "tree_s": 0.00793809990864247,
+      "networkx_exact_s": NaN,
+      "networkx_approx_k100_s": NaN,
+      "max_abs_diff_exact_vs_tree": NaN,
+      "betweenness_l1_rel_err_approx": NaN,
+      "betweenness_t3_abs_err_approx": NaN
+    },
+    {
+      "n_nodes": 100000,
+      "tree_s": 0.0300083999754861,
+      "networkx_exact_s": NaN,
+      "networkx_approx_k100_s": NaN,
+      "max_abs_diff_exact_vs_tree": NaN,
+      "betweenness_l1_rel_err_approx": NaN,
+      "betweenness_t3_abs_err_approx": NaN
+    },
+    {
+      "n_nodes": 300000,
+      "tree_s": 0.11869269993621856,
+      "networkx_exact_s": NaN,
+      "networkx_approx_k100_s": NaN,
+      "max_abs_diff_exact_vs_tree": NaN,
+      "betweenness_l1_rel_err_approx": NaN,
+      "betweenness_t3_abs_err_approx": NaN
+    },
+    {
+      "n_nodes": 1000000,
+      "tree_s": 0.3512034999439493,
+      "networkx_exact_s": NaN,
+      "networkx_approx_k100_s": NaN,
+      "max_abs_diff_exact_vs_tree": NaN,
+      "betweenness_l1_rel_err_approx": NaN,
+      "betweenness_t3_abs_err_approx": NaN
+    }
+  ],
+  "loglog_slope": {
+    "networkx_exact": 2.1061957891943135,
+    "networkx_approx_k100": 1.751773515097676,
+    "tree": 1.01115607787241
+  },
+  "paper_reference": {
+    "network_analysis_mean_s_malicious": 32.57,
+    "network_analysis_max_s_malicious": 8603.78,
+    "network_analysis_mean_s_benign": 7.99,
+    "total_mean_s_malicious": 40.26,
+    "hardware": "Ryzen 9 5950X, 128 GB RAM (Rose et al., 2025, Bang 8-9)"
+  }
+}

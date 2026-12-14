@@ -1,0 +1,14 @@
+2026-12-14 22:12:13,881 | INFO | Bat dau thi nghiem e1_centrality_speed -> D:\DT081\artifacts\e1_centrality_speed
+2026-12-14 22:12:19,180 | INFO | AST that: 137 file, so nut median=3 max=922
+2026-12-14 22:12:19,220 | INFO | n=100: {'n_nodes': 100, 'tree_s': 0.0, 'networkx_exact_s': 0.0142, 'networkx_approx_k100_s': 0.0208, 'max_abs_diff_exact_vs_tree': 0.0, 'betweenness_l1_rel_err_approx': 0.0004, 'betweenness_t3_abs_err_approx': 0.0002}
+2026-12-14 22:12:19,417 | INFO | n=300: {'n_nodes': 300, 'tree_s': 0.0003, 'networkx_exact_s': 0.1383, 'networkx_approx_k100_s': 0.0548, 'max_abs_diff_exact_vs_tree': 0.0, 'betweenness_l1_rel_err_approx': 0.0003, 'betweenness_t3_abs_err_approx': 0.0018}
+2026-12-14 22:12:22,104 | INFO | n=1000: {'n_nodes': 1000, 'tree_s': 0.0003, 'networkx_exact_s': 2.1728, 'networkx_approx_k100_s': 0.5097, 'max_abs_diff_exact_vs_tree': 0.0, 'betweenness_l1_rel_err_approx': 0.0001, 'betweenness_t3_abs_err_approx': 0.0065}
+2026-12-14 22:12:51,613 | INFO | n=3000: {'n_nodes': 3000, 'tree_s': 0.0008, 'networkx_exact_s': 25.3937, 'networkx_approx_k100_s': 4.0966, 'max_abs_diff_exact_vs_tree': 0.0, 'betweenness_l1_rel_err_approx': 0.0115, 'betweenness_t3_abs_err_approx': 0.0018}
+2026-12-14 22:17:59,268 | INFO | n=10000: {'n_nodes': 10000, 'tree_s': 0.0049, 'networkx_exact_s': 278.6739, 'networkx_approx_k100_s': 28.9175, 'max_abs_diff_exact_vs_tree': 0.0, 'betweenness_l1_rel_err_approx': 0.0128, 'betweenness_t3_abs_err_approx': 0.0021}
+2026-12-14 22:17:59,336 | INFO | n=30000: {'n_nodes': 30000, 'tree_s': 0.0079}
+2026-12-14 22:17:59,564 | INFO | n=100000: {'n_nodes': 100000, 'tree_s': 0.03}
+2026-12-14 22:18:00,147 | INFO | n=300000: {'n_nodes': 300000, 'tree_s': 0.1187}
+2026-12-14 22:18:01,999 | INFO | n=1000000: {'n_nodes': 1000000, 'tree_s': 0.3512}
+2026-12-14 22:18:02,034 | INFO | Tong thoi gian centrality tren 137 AST: networkx=5.097s, O(n)=0.009s, nhanh hon 562.9 lan
+2026-12-14 22:18:02,034 | INFO | Do doc log-log: {'networkx_exact': 2.1061957891943135, 'networkx_approx_k100': 1.751773515097676, 'tree': 1.01115607787241}
+2026-12-14 22:18:02,694 | INFO | Xong.

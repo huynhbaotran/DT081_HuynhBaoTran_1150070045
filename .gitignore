@@ -13,3 +13,4 @@ artifacts/vectorized_v1/
 
 # KHONG BAO GIO dua script PowerShell tho (co ma doc that) vao repo/ban nop
 powershell_data/
+report/build/node_modules/

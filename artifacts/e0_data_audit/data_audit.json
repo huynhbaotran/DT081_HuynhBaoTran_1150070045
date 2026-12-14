@@ -1,0 +1,226 @@
+{
+  "archive": {
+    "file": "ember_dataset_2018_2.tar.bz2",
+    "bytes": 1696539273,
+    "sha256": "b6052eb8d350a49a8d5a5396fbe7d16cf42848b86ff969b77464434cf2997812",
+    "expected_sha256": "b6052eb8d350a49a8d5a5396fbe7d16cf42848b86ff969b77464434cf2997812",
+    "match": true,
+    "download_date_file_mtime": "2026-10-08"
+  },
+  "manifest": [
+    {
+      "file": "ember_model_2018.txt",
+      "bytes": 127284141
+    },
+    {
+      "file": "test_features.jsonl",
+      "bytes": 1869447260
+    },
+    {
+      "file": "train_features_0.jsonl",
+      "bytes": 566173907
+    },
+    {
+      "file": "train_features_1.jsonl",
+      "bytes": 1659892947
+    },
+    {
+      "file": "train_features_2.jsonl",
+      "bytes": 1299496021
+    },
+    {
+      "file": "train_features_3.jsonl",
+      "bytes": 1376529640
+    },
+    {
+      "file": "train_features_4.jsonl",
+      "bytes": 1322709891
+    },
+    {
+      "file": "train_features_5.jsonl",
+      "bytes": 1851893150
+    },
+    {
+      "file": "vectorized_v1/X_drift.npy",
+      "bytes": 1420819020
+    },
+    {
+      "file": "vectorized_v1/X_test.npy",
+      "bytes": 1904800128
+    },
+    {
+      "file": "vectorized_v1/X_train.npy",
+      "bytes": 2895019932
+    },
+    {
+      "file": "vectorized_v1/X_validation.npy",
+      "bytes": 922361432
+    },
+    {
+      "file": "vectorized_v1/y_drift.npy",
+      "bytes": 149311
+    },
+    {
+      "file": "vectorized_v1/y_test.npy",
+      "bytes": 200128
+    },
+    {
+      "file": "vectorized_v1/y_train.npy",
+      "bytes": 304099
+    },
+    {
+      "file": "vectorized_v1/y_validation.npy",
+      "bytes": 96974
+    }
+  ],
+  "skipped": {
+    "unlabeled": 200000,
+    "out_of_period": 50000
+  },
+  "duplicates_sha256": {
+    "within_train": 0,
+    "within_validation": 0,
+    "within_drift": 0,
+    "within_test": 0,
+    "train_vs_validation": 0,
+    "train_vs_drift": 0,
+    "train_vs_test": 0,
+    "validation_vs_drift": 0,
+    "validation_vs_test": 0,
+    "drift_vs_test": 0
+  },
+  "stats": {
+    "train": {
+      "n": 303971,
+      "benign": 145905,
+      "malware": 158066,
+      "months": {
+        "2018-01": {
+          "benign": 29423,
+          "malware": 32491
+        },
+        "2018-02": {
+          "benign": 22915,
+          "malware": 31222
+        },
+        "2018-03": {
+          "benign": 21373,
+          "malware": 20152
+        },
+        "2018-04": {
+          "benign": 25190,
+          "malware": 26892
+        },
+        "2018-05": {
+          "benign": 23719,
+          "malware": 22193
+        },
+        "2018-06": {
+          "benign": 23285,
+          "malware": 25116
+        }
+      },
+      "n_families": 2170,
+      "malware_without_family": 7341,
+      "top10_families": {
+        "installmonster": 15245,
+        "zusy": 12697,
+        "vtflooder": 10377,
+        "fareit": 8553,
+        "": 7341,
+        "adposhel": 7129,
+        "high": 4503,
+        "emotet": 3641,
+        "dealply": 3216,
+        "filetour": 2568
+      }
+    },
+    "validation": {
+      "n": 96846,
+      "benign": 48433,
+      "malware": 48413,
+      "months": {
+        "2018-07": {
+          "benign": 24799,
+          "malware": 26622
+        },
+        "2018-08": {
+          "benign": 23634,
+          "malware": 21791
+        }
+      },
+      "n_families": 1172,
+      "malware_without_family": 1943,
+      "top10_families": {
+        "flystudio": 3358,
+        "sivis": 2236,
+        "": 1943,
+        "vtflooder": 1598,
+        "adposhel": 1359,
+        "fareit": 1240,
+        "emotet": 1150,
+        "upatre": 1107,
+        "high": 1098,
+        "startsurf": 1092
+      }
+    },
+    "drift": {
+      "n": 149183,
+      "benign": 55662,
+      "malware": 93521,
+      "months": {
+        "2018-09": {
+          "benign": 25707,
+          "malware": 37062
+        },
+        "2018-10": {
+          "benign": 29955,
+          "malware": 56459
+        }
+      },
+      "n_families": 1211,
+      "malware_without_family": 1470,
+      "top10_families": {
+        "xtrat": 16295,
+        "ramnit": 8918,
+        "zbot": 8621,
+        "sality": 7941,
+        "emotet": 3248,
+        "wapomi": 3236,
+        "lethic": 2438,
+        "ursnif": 2229,
+        "high": 2105,
+        "sivis": 1581
+      }
+    },
+    "test": {
+      "n": 200000,
+      "benign": 100000,
+      "malware": 100000,
+      "months": {
+        "2018-11": {
+          "benign": 50000,
+          "malware": 50000
+        },
+        "2018-12": {
+          "benign": 50000,
+          "malware": 50000
+        }
+      },
+      "n_families": 916,
+      "malware_without_family": 679,
+      "top10_families": {
+        "xtrat": 19280,
+        "zbot": 13293,
+        "ramnit": 10320,
+        "sality": 9050,
+        "ursnif": 5733,
+        "emotet": 4904,
+        "sivis": 2803,
+        "downloadguide": 2640,
+        "startsurf": 2365,
+        "lethic": 2069
+      }
+    }
+  }
+}

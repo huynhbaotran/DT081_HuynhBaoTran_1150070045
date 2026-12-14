@@ -1,0 +1,25 @@
+2026-12-14 22:20:46,826 | INFO | Bat dau thi nghiem e3_ember_temporal -> D:\DT081\artifacts\e3_ember_temporal
+2026-12-14 22:22:15,995 | INFO |   (chuan bi du lieu 0.0s)
+2026-12-14 22:22:15,996 | INFO | Huan luyen temporal_baseline seed=0: 303971 mau, 87.8s, RAM dinh 3090 MB
+2026-12-14 22:22:16,705 | INFO |   du doan temporal_baseline/validation: 96846 mau, 0.71s (0.0073 ms/mau)
+2026-12-14 22:22:17,962 | INFO |   du doan temporal_baseline/drift: 149183 mau, 1.01s (0.0068 ms/mau)
+2026-12-14 22:22:20,215 | INFO |   du doan temporal_baseline/test: 200000 mau, 1.56s (0.0078 ms/mau)
+2026-12-14 22:24:03,559 | INFO |   (chuan bi du lieu 0.0s)
+2026-12-14 22:24:03,560 | INFO | Huan luyen temporal_baseline seed=1: 303971 mau, 101.5s, RAM dinh 3820 MB
+2026-12-14 22:24:04,373 | INFO |   du doan temporal_baseline/validation: 96846 mau, 0.81s (0.0084 ms/mau)
+2026-12-14 22:24:05,799 | INFO |   du doan temporal_baseline/drift: 149183 mau, 1.20s (0.0080 ms/mau)
+2026-12-14 22:24:08,198 | INFO |   du doan temporal_baseline/test: 200000 mau, 1.80s (0.0090 ms/mau)
+2026-12-14 22:25:45,607 | INFO |   (chuan bi du lieu 0.0s)
+2026-12-14 22:25:45,609 | INFO | Huan luyen temporal_baseline seed=2: 303971 mau, 95.3s, RAM dinh 3820 MB
+2026-12-14 22:25:46,344 | INFO |   du doan temporal_baseline/validation: 96846 mau, 0.73s (0.0076 ms/mau)
+2026-12-14 22:25:47,724 | INFO |   du doan temporal_baseline/drift: 149183 mau, 1.19s (0.0080 ms/mau)
+2026-12-14 22:25:50,243 | INFO |   du doan temporal_baseline/test: 200000 mau, 1.80s (0.0090 ms/mau)
+2026-12-14 22:28:02,958 | INFO |   (chuan bi du lieu 35.6s)
+2026-12-14 22:28:02,961 | INFO | Huan luyen random_split seed=0: 303971 mau, 93.5s, RAM dinh 3849 MB
+2026-12-14 22:28:04,497 | INFO |   du doan random_split/test: 200000 mau, 1.53s (0.0077 ms/mau)
+2026-12-14 22:28:12,759 | INFO |   du doan random_split/holdout_train: 82724 mau, 7.61s (0.0920 ms/mau)
+2026-12-14 22:28:15,528 | INFO |   du doan random_split/holdout_validation: 26278 mau, 2.76s (0.1050 ms/mau)
+2026-12-14 22:28:19,215 | INFO |   du doan random_split/holdout_drift: 40181 mau, 3.68s (0.0916 ms/mau)
+2026-12-14 22:30:23,591 | INFO |   (chuan bi du lieu 27.4s)
+2026-12-14 22:30:23,594 | INFO | Huan luyen random_split seed=1: 303971 mau, 95.3s, RAM dinh 3849 MB
+2026-12-14 22:30:25,526 | INFO |   du doan random_split/test: 200000 mau, 1.93s (0.0097 ms/mau)

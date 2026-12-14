@@ -1,0 +1,16 @@
+2026-12-14 22:11:39,969 | INFO | Bat dau thi nghiem e0_data_audit -> D:\DT081\artifacts\e0_data_audit
+2026-12-14 22:11:42,868 | INFO | Checksum file nen: b6052eb8d350a49a8d5a5396fbe7d16cf42848b86ff969b77464434cf2997812 (khop=True, 2.9s)
+2026-12-14 22:11:42,871 | INFO | Quet train_features_0.jsonl
+2026-12-14 22:11:43,896 | INFO | Quet train_features_1.jsonl
+2026-12-14 22:11:46,715 | INFO | Quet train_features_2.jsonl
+2026-12-14 22:11:48,486 | INFO | Quet train_features_3.jsonl
+2026-12-14 22:11:50,592 | INFO | Quet train_features_4.jsonl
+2026-12-14 22:11:52,570 | INFO | Quet train_features_5.jsonl
+2026-12-14 22:11:55,266 | INFO | Quet test_features.jsonl
+2026-12-14 22:11:57,959 | INFO | Quet xong trong 15.1s
+2026-12-14 22:11:58,800 | INFO | train: 303971 mau, nhan khop 100% voi y_train.npy
+2026-12-14 22:11:59,021 | INFO | validation: 96846 mau, nhan khop 100% voi y_validation.npy
+2026-12-14 22:11:59,394 | INFO | drift: 149183 mau, nhan khop 100% voi y_drift.npy
+2026-12-14 22:11:59,929 | INFO | test: 200000 mau, nhan khop 100% voi y_test.npy
+2026-12-14 22:12:01,245 | INFO | Trung lap: {'within_train': 0, 'within_validation': 0, 'within_drift': 0, 'within_test': 0, 'train_vs_validation': 0, 'train_vs_drift': 0, 'train_vs_test': 0, 'validation_vs_drift': 0, 'validation_vs_test': 0, 'drift_vs_test': 0}
+2026-12-14 22:12:01,666 | INFO | Xong. Ket qua: D:\DT081\artifacts\e0_data_audit\data_audit.json
