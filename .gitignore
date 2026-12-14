@@ -1,0 +1,15 @@
+# Moi truong va cache
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Du lieu lon (tai lai bang scripts/download_ember.py)
+dataset/
+ember-master.zip
+artifacts/vectorized_v1/
+*.npy
+*.joblib
+
+# KHONG BAO GIO dua script PowerShell tho (co ma doc that) vao repo/ban nop
+powershell_data/

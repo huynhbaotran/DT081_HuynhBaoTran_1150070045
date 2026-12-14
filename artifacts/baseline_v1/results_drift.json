@@ -1,0 +1,21 @@
+{
+  "experiment": "LightGBM baseline - temporal drift evaluation",
+  "model": "D:\\DT081\\artifacts\\baseline_v1\\lightgbm_baseline.joblib",
+  "samples": 149183,
+  "features": 2381,
+  "threshold": 0.5,
+  "evaluation_seconds": 3.58,
+  "accuracy": 0.8946193601147584,
+  "precision": 0.9455286787612242,
+  "recall": 0.882753606141936,
+  "f1": 0.9130634342183119,
+  "roc_auc": 0.9623073326332081,
+  "average_precision": 0.9774213527613399,
+  "tpr_at_fpr_le_0_01": 0.6167384865431293,
+  "confusion_matrix": {
+    "tn": 50906,
+    "fp": 4756,
+    "fn": 10965,
+    "tp": 82556
+  }
+}

@@ -1,0 +1,1 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Node Type="ScriptBlockAst"><Node Type="NamedBlockAst"><Node Type="FunctionDefinitionAst" /><Node Type="AssignmentStatementAst"><Node Type="VariableExpressionAst" /><Node Type="CommandExpressionAst"><Node Type="StringConstantExpressionAst" /></Node></Node></Node></Node>
