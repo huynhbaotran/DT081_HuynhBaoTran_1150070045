@@ -203,12 +203,14 @@ def main():
         w = .25
         for k, (r, lab) in enumerate(runs):
             ms = [val(r, s, c) for c in ("roc_auc", "tpr_at_fpr_0.01", "tpr_at_fpr_0.001")]
-            a.bar(np.arange(3) + (k - 1) * w, [m[0] for m in ms], w, yerr=[m[1] for m in ms], capsize=2, label=lab)
+            bars = a.bar(np.arange(3) + (k - 1) * w, [m[0] for m in ms], w, yerr=[m[1] for m in ms], capsize=2, label=lab)
+            a.bar_label(bars, labels=[f"{m[0]:.2f}" for m in ms], fontsize=7, padding=2)
         a.set_xticks(range(3), ["ROC-AUC", "TPR@1%", "TPR@0,1%"])
         a.set_title({"drift": "Drift 09–10/2018", "test": "Test 11–12/2018"}[s]); a.grid(axis="y", alpha=.3)
-        a.set_ylim(0.3, 1.0)
-    ax[0].legend(fontsize=8)
-    fig.tight_layout(); fig.savefig(OUT / "fig_update_variants.png", dpi=200); plt.close(fig)
+        a.set_ylim(0, 1.0)
+    h, l = ax[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=3, fontsize=9, frameon=False)
+    fig.tight_layout(rect=(0, 0.07, 1, 1)); fig.savefig(OUT / "fig_update_variants.png", dpi=200); plt.close(fig)
 
     summary = {"runs_mean_std": g.to_dict(orient="records"),
                "bootstrap": load("e3_ember_temporal/bootstrap.json"),

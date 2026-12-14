@@ -1,0 +1,90 @@
+{
+  "drift": {
+    "temporal_baseline": {
+      "roc_auc": {
+        "point": 0.9621262342631659,
+        "ci_low": 0.9613518640155537,
+        "ci_high": 0.962975530501541,
+        "std": 0.0004175561644162733
+      },
+      "tpr_at_fpr_0.01": {
+        "point": 0.637001315212626,
+        "ci_low": 0.6267686961397556,
+        "ci_high": 0.6499030549442856,
+        "std": 0.005526085452413559
+      }
+    },
+    "cumulative_01_08_minus_baseline": {
+      "delta_roc_auc": {
+        "point": 0.007770570820063716,
+        "ci_low": 0.00749753632805088,
+        "ci_high": 0.008063176290876958,
+        "p_value_two_sided": 0.0
+      },
+      "delta_tpr_at_fpr_0.01": {
+        "point": 0.052458806043562456,
+        "ci_low": 0.04320794788643459,
+        "ci_high": 0.0581889931425748,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "sliding_03_08_minus_baseline": {
+      "delta_roc_auc": {
+        "point": 0.008077713795505703,
+        "ci_low": 0.007702278231138474,
+        "ci_high": 0.008425316390872467,
+        "p_value_two_sided": 0.0
+      },
+      "delta_tpr_at_fpr_0.01": {
+        "point": 0.05121844291656419,
+        "ci_low": 0.04086518797631774,
+        "ci_high": 0.05902150463079487,
+        "p_value_two_sided": 0.0
+      }
+    }
+  },
+  "test": {
+    "temporal_baseline": {
+      "roc_auc": {
+        "point": 0.9693692606500001,
+        "ci_low": 0.9687247040437141,
+        "ci_high": 0.9700118351154948,
+        "std": 0.0003472676431143645
+      },
+      "tpr_at_fpr_0.01": {
+        "point": 0.62965,
+        "ci_low": 0.6221857824233447,
+        "ci_high": 0.6361814396661222,
+        "std": 0.003999953071356905
+      }
+    },
+    "cumulative_01_08_minus_baseline": {
+      "delta_roc_auc": {
+        "point": 0.004601430649999849,
+        "ci_low": 0.004402603344751016,
+        "ci_high": 0.004829808937174426,
+        "p_value_two_sided": 0.0
+      },
+      "delta_tpr_at_fpr_0.01": {
+        "point": 0.05877999999999994,
+        "ci_low": 0.053498006128125775,
+        "ci_high": 0.06535171159732658,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "sliding_03_08_minus_baseline": {
+      "delta_roc_auc": {
+        "point": 0.0023109924499998824,
+        "ci_low": 0.00201450842987258,
+        "ci_high": 0.0026027530259432803,
+        "p_value_two_sided": 0.0
+      },
+      "delta_tpr_at_fpr_0.01": {
+        "point": 0.07422999999999991,
+        "ci_low": 0.06819343355055688,
+        "ci_high": 0.07960416639539689,
+        "p_value_two_sided": 0.0
+      }
+    }
+  }
+}

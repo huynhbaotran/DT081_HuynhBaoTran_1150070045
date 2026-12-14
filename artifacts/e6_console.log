@@ -1,0 +1,8 @@
+2026-12-14 22:30:57,624 | INFO | Bat dau thi nghiem e6_shap_errors_cost -> D:\DT081\artifacts\e6_shap_errors_cost
+2026-12-14 22:31:02,577 | INFO | Chi phi: {'json_parse_ms_per_sample': 0.10546135967597366, 'vectorize_ms_per_sample': 0.7567494999617338, 'predict_ms_per_sample_batch20000': 0.006899330002488569, 'predict_ms_single_sample_median': 0.12940005399286747, 'predict_ms_single_sample_p95': 1.4628550328779912, 'train_seconds_baseline_seeds': [87.84710884094238, 101.53388953208923, 95.28978300094604], 'model_file_bytes': 620331, 'peak_ram_mb_this_process': 304.1, 'note': 'Do tren dac trung tho JSON cua EMBER (khong gom buoc LIEF phan tich file PE goc, khong xu ly file ma doc that).', 'paper_total_s_per_script': {'benign_mean': 14.29, 'malicious_mean': 40.26, 'malicious_max': 8689.13}}
+2026-12-14 22:31:04,901 | INFO | SHAP train: 5000 mau, 2.3s
+2026-12-14 22:31:07,117 | INFO | SHAP drift: 5000 mau, 2.2s
+2026-12-14 22:31:07,429 | INFO | Spearman PSI~|SHAP|: rho=0.259 p=3.9e-14; trung top100: 17
+2026-12-14 22:31:09,179 | INFO | drift: recall ho da gap=0.727 (n=86781), ho moi=0.465 (n=5270)
+2026-12-14 22:31:09,712 | INFO | test: recall ho da gap=0.756 (n=95590), ho moi=0.472 (n=3731)
+2026-12-14 22:31:10,051 | INFO | Xong.

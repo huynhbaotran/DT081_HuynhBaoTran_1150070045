@@ -123,12 +123,12 @@ function chapter5(S, FIG) {
   const grp = sh.groups.slice(0, 9);
   out.push(...table("Tầm quan trọng (SHAP) và mức trôi (PSI) theo nhóm đặc trưng", ["Nhóm", "Số đặc trưng", "Σ|SHAP| train", "Σ|SHAP| drift", "Số đặc trưng PSI ≥ 0,1", "PSI trung bình"],
     grp.map(g => [g.group, int(g.n_features), fmt(g.mean_abs_shap_train, 3), fmt(g.mean_abs_shap_drift, 3), int(g.n_psi_ge_0_1), fmt(g.mean_psi, 4)]),
-    [1.8, 1.3, 1.5, 1.5, 1.7, 1.5], { size: 20, align: [undefined, 2, 2, 2, 2, 2] }));
+    [1.8, 1.3, 1.5, 1.5, 1.7, 1.5], { size: 20, align: [undefined, "right", "right", "right", "right", "right"] }));
   const rho = sh.spearman_psi_vs_importance.rho;
   out.push(P(`Hệ số tương quan hạng Spearman giữa PSI và |SHAP| là ρ = ${fmt(rho, 2)} (n = ${int(sh.spearman_psi_vs_importance.n)} đặc trưng được sử dụng). Trong 100 đặc trưng trôi mạnh nhất và 100 đặc trưng quan trọng nhất có ${sh.overlap_top100_psi_top100_shap} đặc trưng trùng nhau. ${Math.abs(rho) < 0.3 ? "Mức tương quan yếu này có ý nghĩa thực tiễn: **chỉ theo dõi PSI là không đủ**. Nhiều đặc trưng trôi mạnh lại ít ảnh hưởng đến quyết định, còn một số đặc trưng quan trọng trôi ít nhưng thay đổi đóng góp đáng kể. Vì vậy nên ưu tiên cảnh báo những đặc trưng vừa có PSI cao vừa có |SHAP| cao." : "Tương quan này cho thấy các đặc trưng trôi mạnh cũng thường là các đặc trưng mô hình dựa vào, giải thích vì sao hiệu năng suy giảm."} ${tableRef()} liệt kê các đặc trưng như vậy, là ứng viên đầu tiên cần theo dõi khi vận hành.`));
   out.push(...table("Các đặc trưng vừa trôi (PSI ≥ 0,1) vừa quan trọng nhất", ["Đặc trưng", "Nhóm", "PSI", "|SHAP| train", "|SHAP| drift"],
     sh.drivers_high_psi_and_important.slice(0, 8).map(d => [d.feature, d.group, fmt(d.psi, 3), fmt(d.mean_abs_shap_train, 4), fmt(d.mean_abs_shap_drift, 4)]),
-    [2.4, 2, 1.3, 1.6, 1.6], { size: 20, align: [undefined, undefined, 2, 2, 2] }));
+    [2.4, 2, 1.3, 1.6, 1.6], { size: 20, align: [undefined, undefined, "right", "right", "right"] }));
 
   // ---------- 5.5 Error analysis ----------
   out.push(H2(5, "Phân tích lỗi theo họ mã độc (RQ2)"));
@@ -138,10 +138,14 @@ function chapter5(S, FIG) {
       `${pct(er[s].recall_seen_families)} (n = ${int(er[s].n_seen)})`, `${pct(er[s].recall_new_families)} (n = ${int(er[s].n_new)})`, pct(er[s].fpr, 2)]),
     [1.6, 2, 2.2, 2.2, 1.5], { size: 21 }));
   const gapFam = er.test.recall_seen_families - er.test.recall_new_families;
-  out.push(P(`${gapFam > 0 ? `Trên test, recall của họ mới thấp hơn họ đã gặp **${(100 * gapFam).toFixed(1).replace(".", ",")} điểm phần trăm**. Điều này xác nhận cơ chế chính của suy giảm: mô hình học tốt các họ đã thấy nhưng khái quát kém sang các họ xuất hiện sau.` : `Recall của họ mới không thấp hơn họ đã gặp, cho thấy suy giảm chủ yếu đến từ sự thay đổi bên trong các họ cũ (biến thể mới) hơn là từ họ mới.`} ${figRef()} cho thấy recall của 12 họ phổ biến nhất trong mỗi tập.`));
+  const tf = er.test.top_families;
+  const fam = (n) => tf.find(f => f.avclass === n);
+  const desc = (n) => { const f = fam(n); return f ? `**${n}** (${int(f.n_train)} mẫu train → ${int(f.n)} mẫu test, recall ${pct(f.recall)})` : n; };
+  const df = er.drift.top_families.find(f => f.avclass === "wapomi");
+  out.push(P(`Trên test, họ mới có recall thấp hơn họ đã gặp **${(100 * gapFam).toFixed(1).replace(".", ",")} điểm phần trăm**. Tuy nhiên, họ mới chỉ chiếm ${pct(er.test.share_malware_from_new_families)} số mã độc trên test (${pct(er.drift.share_malware_from_new_families)} trên drift), nên **không phải nguồn chính** của suy giảm. Nguồn chính là các họ **đã có trong train nhưng ít mẫu, sau đó bùng phát**: ${["ramnit", "sality", "zbot"].map(desc).join(", ")}${df ? `; trên drift, họ wapomi chỉ đạt recall ${pct(df.recall)}` : ""}. Ramnit, Sality và Wapomi được biết đến là các họ lây nhiễm tệp (file infector): chúng chèn mã vào tệp thực thi hợp lệ, nên nhiều đặc trưng tĩnh của tệp bị nhiễm gần giống tệp lành tính. Ngược lại, ${desc("xtrat")} vẫn được phát hiện gần như hoàn toàn dù có ít mẫu huấn luyện. Như vậy, việc một họ có ít mẫu trong train không quyết định độ khó; điều quan trọng là bản chất kỹ thuật của họ đó. ${figRef()} trình bày recall của 12 họ phổ biến nhất.`));
   out.push(...figure(FIG("fig_recall_by_family.png"), "Recall theo 12 họ mã độc phổ biến nhất trên drift và test (màu đỏ: họ có dưới 10 mẫu trong train)", 16.5));
-  const worst = er.test.top_families.slice().sort((a, b) => a.recall - b.recall).slice(0, 3);
-  out.push(P(`Ba họ phổ biến bị bỏ sót nhiều nhất trên test là ${worst.map(w => `**${w.avclass}** (recall ${pct(w.recall)}, ${int(w.n)} mẫu, ${int(w.n_train)} mẫu trong train)`).join("; ")}. Đây là những họ nên được bổ sung ưu tiên khi cập nhật mô hình. Ngoài ra, điểm số trung vị của các mẫu bị bỏ sót là ${fmt(er.test.fn_score_quantiles[1], 3)}, trong khi ngưỡng là ${fmt(er.threshold_val_fpr_0_01 ?? er["threshold_val_fpr_0.01"], 3)}. Một phần đáng kể các mẫu bỏ sót có điểm số rất thấp, nghĩa là mô hình \"tự tin sai\" chứ không chỉ sai sát ngưỡng.`));
+  { const q = er.test.fn_score_quantiles, thr = er["threshold_val_fpr_0.01"];
+    out.push(P(`Xét điểm số của các mẫu mã độc bị bỏ sót trên test (ngưỡng ${fmt(thr, 3)}): 10% có điểm dưới ${fmt(q[0], 2)}, nghĩa là mô hình "tự tin sai" và nhóm này chỉ cải thiện được bằng cách học lại; trung vị là ${fmt(q[1], 2)} và 90% có điểm dưới ${fmt(q[2], 2)}. Như vậy, phần lớn mẫu bỏ sót nằm ở vùng điểm trung bình, ngay dưới ngưỡng. Đây là lý do việc ngưỡng bị trôi (Mục 5.1.1) ảnh hưởng mạnh đến TPR.`)); }
 
   // ---------- 5.6 Cost ----------
   out.push(H2(6, "Chi phí tính toán (RQ4 – hạn chế 1)"));
@@ -219,7 +223,7 @@ function appendix(S, FIG) {
     const e1 = S.e1_centrality_speed;
     out.push(...L.table("Thời gian tính 3 độ đo trung tâm trên cây giả lập (giây)", ["Số nút", "NetworkX chính xác", "NetworkX xấp xỉ k=100", "O(n) đề xuất", "Sai lệch tối đa"],
       e1.synthetic.map(r => [int(r.n_nodes), r.networkx_exact_s ? fmt(r.networkx_exact_s, 3) : "–", r.networkx_approx_k100_s ? fmt(r.networkx_approx_k100_s, 3) : "–", fmt(r.tree_s, 4), r.max_abs_diff_exact_vs_tree !== undefined && r.max_abs_diff_exact_vs_tree !== null ? fmt(r.max_abs_diff_exact_vs_tree, 1) : "–"]),
-      [1.5, 2, 2, 1.7, 1.6], { size: 20, align: [2, 2, 2, 2, 2] }));
+      [1.5, 2, 2, 1.7, 1.6], { size: 20, align: ["right", "right", "right", "right", "right"] }));
     out.push(...L.figure(FIG("fig_centrality_speed.png"), "Thời gian tính độ đo trung tâm theo số nút (thang log–log)", 13).map((p, i) => p));
   }
   out.push(new (require("docx").Paragraph)({ children: L.runs("**B. Hướng dẫn tái lập**"), spacing: { before: 160, after: 80 } }));

@@ -35,7 +35,25 @@ def path(key: str) -> Path:
 def save_json(obj, file: Path) -> None:
     file.parent.mkdir(parents=True, exist_ok=True)
     with file.open("w", encoding="utf-8") as f:
-        json.dump(obj, f, indent=2, ensure_ascii=False, default=_json_default)
+        json.dump(_clean_nan(obj), f, indent=2, ensure_ascii=False, default=_json_default)
+
+
+def _clean_nan(o):
+    """NaN/inf -> None de file JSON hop le (doc duoc bang JavaScript)."""
+    import math
+    try:
+        import numpy as np
+        if isinstance(o, np.floating):
+            o = float(o)
+    except ImportError:
+        pass
+    if isinstance(o, float) and not math.isfinite(o):
+        return None
+    if isinstance(o, dict):
+        return {k: _clean_nan(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_clean_nan(v) for v in o]
+    return o
 
 
 def _json_default(o):

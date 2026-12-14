@@ -102,7 +102,7 @@ function chapter3(S, FIG) {
      ["section", "255", "Tên, kích thước, entropy, quyền của các section (feature hashing)"],
      ["imports", "1280", "Thư viện và hàm được import (feature hashing)"], ["exports", "128", "Hàm export (feature hashing)"],
      ["datadirectories", "30", "Kích thước và địa chỉ 15 data directory"], ["**Tổng**", "**2381**", ""]],
-    [2, 1.2, 6.4], { size: 21, align: [undefined, 1] }));
+    [2, 1.2, 6.4], { size: 21, align: [undefined, "center"] }));
 
   out.push(H2(2, "Làm sạch và chia dữ liệu theo thời gian"));
   const n_all = 1000000;
@@ -120,7 +120,7 @@ function chapter3(S, FIG) {
      ["Validation", "07–08/2018", int(st.validation.benign), int(st.validation.malware), int(st.validation.n_families), famTop("validation")],
      ["Drift", "09–10/2018", int(st.drift.benign), int(st.drift.malware), int(st.drift.n_families), famTop("drift")],
      ["Test", "11–12/2018", int(st.test.benign), int(st.test.malware), int(st.test.n_families), famTop("test")]],
-    [1.3, 1.4, 1.3, 1.3, 0.9, 4.2], { size: 20, align: [undefined, undefined, 2, 2, 2] }));
+    [1.3, 1.4, 1.3, 1.3, 0.9, 4.2], { size: 20, align: [undefined, undefined, "right", "right", "right"] }));
   out.push(...figure(FIG("fig_data_months.png"), "Số mẫu theo tháng và theo tập (phần nhạt: lành tính; phần đậm: độc hại)", 15.5));
   out.push(P(`Hai quan sát quan trọng rút ra từ dữ liệu:`));
   out.push(bullet(`**Tỷ lệ lớp thay đổi:** tập drift có ${pct(st.drift.malware / st.drift.n)} là mã độc, trong khi tập test được EMBER cân bằng 50/50. Vì vậy Accuracy và Precision không so sánh trực tiếp được giữa các tập; đề tài ưu tiên AUC và TPR tại FPR thấp, là các chỉ số không phụ thuộc tỷ lệ lớp.`));

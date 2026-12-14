@@ -23,3 +23,39 @@
 2026-12-14 22:30:23,591 | INFO |   (chuan bi du lieu 27.4s)
 2026-12-14 22:30:23,594 | INFO | Huan luyen random_split seed=1: 303971 mau, 95.3s, RAM dinh 3849 MB
 2026-12-14 22:30:25,526 | INFO |   du doan random_split/test: 200000 mau, 1.93s (0.0097 ms/mau)
+2026-12-14 22:30:33,084 | INFO |   du doan random_split/holdout_train: 82369 mau, 7.03s (0.0853 ms/mau)
+2026-12-14 22:30:35,203 | INFO |   du doan random_split/holdout_validation: 26517 mau, 2.11s (0.0796 ms/mau)
+2026-12-14 22:30:38,443 | INFO |   du doan random_split/holdout_drift: 40297 mau, 3.24s (0.0803 ms/mau)
+2026-12-14 22:32:30,807 | INFO |   (chuan bi du lieu 21.6s)
+2026-12-14 22:32:30,809 | INFO | Huan luyen random_split seed=2: 303971 mau, 89.0s, RAM dinh 3849 MB
+2026-12-14 22:32:32,317 | INFO |   du doan random_split/test: 200000 mau, 1.51s (0.0075 ms/mau)
+2026-12-14 22:32:39,271 | INFO |   du doan random_split/holdout_train: 82565 mau, 6.46s (0.0782 ms/mau)
+2026-12-14 22:32:41,592 | INFO |   du doan random_split/holdout_validation: 26316 mau, 2.32s (0.0880 ms/mau)
+2026-12-14 22:32:45,367 | INFO |   du doan random_split/holdout_drift: 40302 mau, 3.77s (0.0936 ms/mau)
+2026-12-14 22:34:50,503 | INFO |   (chuan bi du lieu 22.4s)
+2026-12-14 22:34:50,506 | INFO | Huan luyen cumulative_01_08 seed=0: 400817 mau, 101.8s, RAM dinh 3849 MB
+2026-12-14 22:34:51,594 | INFO |   du doan cumulative_01_08/drift: 149183 mau, 1.09s (0.0073 ms/mau)
+2026-12-14 22:34:53,975 | INFO |   du doan cumulative_01_08/test: 200000 mau, 2.04s (0.0102 ms/mau)
+2026-12-14 22:37:03,753 | INFO |   (chuan bi du lieu 24.1s)
+2026-12-14 22:37:03,755 | INFO | Huan luyen cumulative_01_08 seed=1: 400817 mau, 104.3s, RAM dinh 3849 MB
+2026-12-14 22:37:04,874 | INFO |   du doan cumulative_01_08/drift: 149183 mau, 1.12s (0.0075 ms/mau)
+2026-12-14 22:37:07,234 | INFO |   du doan cumulative_01_08/test: 200000 mau, 2.01s (0.0100 ms/mau)
+2026-12-14 22:39:03,478 | INFO |   (chuan bi du lieu 14.6s)
+2026-12-14 22:39:03,482 | INFO | Huan luyen cumulative_01_08 seed=2: 400817 mau, 100.0s, RAM dinh 3849 MB
+2026-12-14 22:39:04,660 | INFO |   du doan cumulative_01_08/drift: 149183 mau, 1.18s (0.0079 ms/mau)
+2026-12-14 22:39:06,956 | INFO |   du doan cumulative_01_08/test: 200000 mau, 1.96s (0.0098 ms/mau)
+2026-12-14 22:40:37,514 | INFO |   (chuan bi du lieu 10.4s)
+2026-12-14 22:40:37,516 | INFO | Huan luyen sliding_03_08 seed=0: 284766 mau, 79.0s, RAM dinh 3849 MB
+2026-12-14 22:40:38,569 | INFO |   du doan sliding_03_08/drift: 149183 mau, 1.05s (0.0070 ms/mau)
+2026-12-14 22:40:40,840 | INFO |   du doan sliding_03_08/test: 200000 mau, 1.93s (0.0097 ms/mau)
+2026-12-14 22:42:13,141 | INFO |   (chuan bi du lieu 14.7s)
+2026-12-14 22:42:13,143 | INFO | Huan luyen sliding_03_08 seed=1: 284766 mau, 76.4s, RAM dinh 3849 MB
+2026-12-14 22:42:14,183 | INFO |   du doan sliding_03_08/drift: 149183 mau, 1.04s (0.0070 ms/mau)
+2026-12-14 22:42:16,223 | INFO |   du doan sliding_03_08/test: 200000 mau, 1.68s (0.0084 ms/mau)
+2026-12-14 22:43:49,574 | INFO |   (chuan bi du lieu 13.1s)
+2026-12-14 22:43:49,576 | INFO | Huan luyen sliding_03_08 seed=2: 284766 mau, 79.1s, RAM dinh 3849 MB
+2026-12-14 22:43:50,644 | INFO |   du doan sliding_03_08/drift: 149183 mau, 1.07s (0.0072 ms/mau)
+2026-12-14 22:43:52,812 | INFO |   du doan sliding_03_08/test: 200000 mau, 1.85s (0.0092 ms/mau)
+2026-12-14 22:49:10,621 | INFO | Bootstrap drift: {'temporal_baseline': {'roc_auc': {'point': 0.9621262342631659, 'ci_low': 0.9613518640155537, 'ci_high': 0.962975530501541, 'std': 0.0004175561644162733}, 'tpr_at_fpr_0.01': {'point': 0.637001315212626, 'ci_low': 0.6267686961397556, 'ci_high': 0.6499030549442856, 'std': 0.005526085452413559}}, 'cumulative_01_08_minus_baseline': {'delta_roc_auc': {'point': 0.007770570820063716, 'ci_low': 0.00749753632805088, 'ci_high': 0.008063176290876958, 'p_value_two_sided': 0.0}, 'delta_tpr_at_fpr_0.01': {'point': 0.052458806043562456, 'ci_low': 0.04320794788643459, 'ci_high': 0.0581889931425748, 'p_value_two_sided': 0.0}}, 'sliding_03_08_minus_baseline': {'delta_roc_auc': {'point': 0.008077713795505703, 'ci_low': 0.007702278231138474, 'ci_high': 0.008425316390872467, 'p_value_two_sided': 0.0}, 'delta_tpr_at_fpr_0.01': {'point': 0.05121844291656419, 'ci_low': 0.04086518797631774, 'ci_high': 0.05902150463079487, 'p_value_two_sided': 0.0}}}
+2026-12-14 22:56:40,150 | INFO | Bootstrap test: {'temporal_baseline': {'roc_auc': {'point': 0.9693692606500001, 'ci_low': 0.9687247040437141, 'ci_high': 0.9700118351154948, 'std': 0.0003472676431143645}, 'tpr_at_fpr_0.01': {'point': 0.62965, 'ci_low': 0.6221857824233447, 'ci_high': 0.6361814396661222, 'std': 0.003999953071356905}}, 'cumulative_01_08_minus_baseline': {'delta_roc_auc': {'point': 0.004601430649999849, 'ci_low': 0.004402603344751016, 'ci_high': 0.004829808937174426, 'p_value_two_sided': 0.0}, 'delta_tpr_at_fpr_0.01': {'point': 0.05877999999999994, 'ci_low': 0.053498006128125775, 'ci_high': 0.06535171159732658, 'p_value_two_sided': 0.0}}, 'sliding_03_08_minus_baseline': {'delta_roc_auc': {'point': 0.0023109924499998824, 'ci_low': 0.00201450842987258, 'ci_high': 0.0026027530259432803, 'p_value_two_sided': 0.0}, 'delta_tpr_at_fpr_0.01': {'point': 0.07422999999999991, 'ci_low': 0.06819343355055688, 'ci_high': 0.07960416639539689, 'p_value_two_sided': 0.0}}}
+2026-12-14 22:56:40,166 | INFO | Xong.

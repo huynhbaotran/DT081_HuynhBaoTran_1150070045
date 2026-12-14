@@ -1,0 +1,66 @@
+{
+  "_comment": "Cau hinh chung cho moi thi nghiem. Duong dan tinh tu thu muc goc DT081.",
+  "paths": {
+    "ember_raw": "dataset/ember2018/ember2018",
+    "ember_archive": "dataset/ember2018/ember_dataset_2018_2.tar.bz2",
+    "ember_source": "ember-master/ember/features.py",
+    "vectorized": "artifacts/vectorized_v1",
+    "metadata": "artifacts/metadata",
+    "powershell_xml": "powershell_xml",
+    "artifacts": "artifacts"
+  },
+  "ember_archive_sha256": "b6052eb8d350a49a8d5a5396fbe7d16cf42848b86ff969b77464434cf2997812",
+  "splits": {
+    "train": [
+      "2018-01",
+      "2018-06"
+    ],
+    "validation": [
+      "2018-07",
+      "2018-08"
+    ],
+    "drift": [
+      "2018-09",
+      "2018-10"
+    ],
+    "test": "test_features.jsonl"
+  },
+  "expected_counts": {
+    "train": 303971,
+    "validation": 96846,
+    "drift": 149183,
+    "test": 200000
+  },
+  "n_features": 2381,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "lightgbm": {
+    "objective": "binary",
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "max_bin": 31,
+    "min_data_in_leaf": 100,
+    "feature_fraction": 0.8,
+    "lambda_l2": 1.0,
+    "num_threads": 4,
+    "force_col_wise": true,
+    "verbosity": -1
+  },
+  "lightgbm_rounds": 150,
+  "fpr_targets": [
+    0.001,
+    0.01
+  ],
+  "bootstrap_iterations": 1000,
+  "paper_lr": {
+    "penalty": "l1",
+    "C": 10,
+    "solver": "saga",
+    "max_iter": 5000
+  },
+  "cv_folds": 5,
+  "cv_repeats": 10
+}
