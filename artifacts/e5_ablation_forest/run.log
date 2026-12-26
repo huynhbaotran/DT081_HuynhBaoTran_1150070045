@@ -1,0 +1,30 @@
+2026-12-26 14:45:28,672 | INFO | Bat dau thi nghiem e5_ablation_forest -> D:\DT081\artifacts\e5_ablation_forest
+2026-12-26 14:45:53,355 | INFO | Chia khoang du lieu: 24.7s, RAM dinh 2338 MB
+2026-12-26 14:46:38,078 | INFO | forest_s0: 44.7s
+2026-12-26 14:47:28,570 | INFO | no_header_s0: 50.5s
+2026-12-26 14:48:18,516 | INFO | no_datadirectories_s0: 49.9s
+2026-12-26 14:49:07,853 | INFO | no_histogram_s0: 49.3s
+2026-12-26 14:49:59,262 | INFO | no_imports_s0: 51.4s
+2026-12-26 14:50:48,998 | INFO | no_strings_s0: 49.7s
+2026-12-26 14:51:46,847 | INFO | no_byteentropy_s0: 57.8s
+2026-12-26 14:52:46,187 | INFO | no_section_s0: 59.3s
+2026-12-26 14:53:39,517 | INFO | forest_s1: 53.3s
+2026-12-26 14:54:40,190 | INFO | no_header_s1: 60.7s
+2026-12-26 14:55:39,932 | INFO | no_datadirectories_s1: 59.7s
+2026-12-26 14:56:39,778 | INFO | no_histogram_s1: 59.8s
+2026-12-26 14:57:39,398 | INFO | no_imports_s1: 59.6s
+2026-12-26 14:58:38,613 | INFO | no_strings_s1: 59.2s
+2026-12-26 14:59:39,657 | INFO | no_byteentropy_s1: 61.0s
+2026-12-26 15:00:39,765 | INFO | no_section_s1: 60.1s
+2026-12-26 15:01:32,596 | INFO | forest_s2: 52.8s
+2026-12-26 15:02:31,912 | INFO | no_header_s2: 59.3s
+2026-12-26 15:03:30,535 | INFO | no_datadirectories_s2: 58.6s
+2026-12-26 15:04:29,706 | INFO | no_histogram_s2: 59.2s
+2026-12-26 15:05:30,465 | INFO | no_imports_s2: 60.8s
+2026-12-26 15:06:29,733 | INFO | no_strings_s2: 59.3s
+2026-12-26 15:07:30,223 | INFO | no_byteentropy_s2: 60.5s
+2026-12-26 15:08:29,499 | INFO | no_section_s2: 59.3s
+2026-12-26 15:08:52,770 | INFO | Du doan validation xong
+2026-12-26 15:09:28,245 | INFO | Du doan drift xong
+2026-12-26 15:10:06,024 | INFO | Du doan test xong
+2026-12-26 15:10:06,026 | INFO | Xong.

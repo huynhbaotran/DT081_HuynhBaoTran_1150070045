@@ -1,0 +1,8 @@
+2026-12-26 16:50:51,137 | INFO | Bat dau thi nghiem e10_lightgbm_capacity -> D:\DT081\artifacts\e10_lightgbm_capacity
+2026-12-26 16:54:43,173 | INFO | seed 0: 208.6s
+2026-12-26 16:58:19,465 | INFO | seed 1: 216.3s
+2026-12-26 17:01:56,105 | INFO | seed 2: 216.6s
+2026-12-26 17:02:04,128 | INFO | validation xong
+2026-12-26 17:02:16,074 | INFO | drift xong
+2026-12-26 17:02:32,761 | INFO | test xong
+2026-12-26 17:02:32,762 | INFO | Xong. Chenh voi R1 tai 150 cay: {'s0_validation': 0.36054468154907227, 's1_validation': 0.2982937693595886, 's2_validation': 0.3608017861843109, 's0_drift': 0.37548336386680603, 's1_drift': 0.30145663022994995, 's2_drift': 0.355654776096344, 's0_test': 0.3872000277042389, 's1_test': 0.3270135223865509, 's2_test': 0.3823510706424713}

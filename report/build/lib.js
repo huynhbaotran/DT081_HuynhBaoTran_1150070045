@@ -78,7 +78,7 @@ function cell(text, width, opt = {}) {
     children: String(text).split("\n").map(line => new Paragraph({
       children: runs(line, { size: opt.size || 22, bold: opt.head }),
       alignment: opt.align || (opt.head ? AlignmentType.CENTER : AlignmentType.LEFT),
-      spacing: { line: 264, after: 0 },
+      spacing: { line: 264, after: 0 }, keepNext: opt.keepNext,
     })),
   });
 }
@@ -90,10 +90,10 @@ function table(caption, headers, rows, widths, opt = {}) {
   const w = widths.map(x => Math.floor(x / total * TEXT_W));
   w[w.length - 1] += TEXT_W - w.reduce((a, b) => a + b, 0);
   const align = opt.align || [];
-  const tRows = [new TableRow({ tableHeader: true, children: headers.map((h, i) => cell(h, w[i], { head: true, size: opt.size })) })];
+  const tRows = [new TableRow({ tableHeader: true, children: headers.map((h, i) => cell(h, w[i], { head: true, size: opt.size, keepNext: opt.keepTogether })) })];
   rows.forEach((r, ri) => tRows.push(new TableRow({
     cantSplit: true,
-    children: r.map((c, i) => cell(c, w[i], { size: opt.size, align: align[i], fill: opt.highlightRows && opt.highlightRows.includes(ri) ? "FFF2CC" : undefined })),
+    children: r.map((c, i) => cell(c, w[i], { size: opt.size, align: align[i], keepNext: opt.keepTogether && ri < rows.length - 1, fill: opt.highlightRows && opt.highlightRows.includes(ri) ? "FFF2CC" : undefined })),
   })));
   const cap = new Paragraph({
     children: runs(`**Bảng ${chapter}.${tableNo}.** ${caption}`, { size: 24 }), alignment: AlignmentType.CENTER,

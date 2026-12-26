@@ -17,7 +17,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = Path(sys.argv[1])
-OUT = ROOT / "report" / "DT081_Slide_CuoiKy.pptx"
+OUT = ROOT / "report" / "DT081_Slide_CuoiKy_v2.pptx"
 FIG = ROOT / "artifacts" / "report"
 S = json.loads((FIG / "summary.json").read_text(encoding="utf-8"))
 
@@ -200,143 +200,181 @@ def main():
     tot_ms = cost["json_parse_ms_per_sample"] + cost["vectorize_ms_per_sample"] + cost["predict_ms_per_sample_batch20000"]
     bt = S["bootstrap"]
 
-    # 1. Divider
+    # ===== 1. Mo dau phan cuoi ky =====
     s = new_slide(prs, blank); added += 1
-    text(s, 100, 250, 1240, 120, "PHÁT TRIỂN CUỐI KỲ", size=66, color=BLUE, font=HEAD, bold=True, align=PP_ALIGN.CENTER)
-    text(s, 150, 380, 1140, 140, "Khắc phục 3 hạn chế của bài báo trên bộ dữ liệu EMBER 2018 (750.000 tệp PE Windows)",
-         size=30, align=PP_ALIGN.CENTER)
-    for i, (t, c) in enumerate([("Thời gian phân tích chậm", RED), ("Chia dữ liệu ngẫu nhiên → \"biết trước đề\"", RED),
-                                 ("Đối tượng nghiên cứu hẹp", RED)]):
-        card(s, 120 + i * 410, 560, 380, 110)
-        text(s, 130 + i * 410, 570, 360, 90, f"**Hạn chế {i + 1}:** {t}", size=20, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, 100, 230, 1240, 110, "PHÁT TRIỂN CUỐI KỲ", size=66, color=BLUE, font=HEAD, bold=True, align=PP_ALIGN.CENTER)
+    text(s, 150, 350, 1140, 100, "Khắc phục 3 hạn chế của bài báo bằng bộ dữ liệu EMBER 2018", size=30, align=PP_ALIGN.CENTER)
+    for i, t in enumerate(["Phân tích chậm", "Chia dữ liệu ngẫu nhiên\n(\"biết trước đề\")", "Đối tượng nghiên cứu hẹp"]):
+        card(s, 120 + i * 410, 520, 380, 130)
+        text(s, 130 + i * 410, 530, 360, 110, [f"**Hạn chế {i + 1}**"] + t.split("\n"), size=22, align=PP_ALIGN.CENTER,
+             anchor=MSO_ANCHOR.MIDDLE, after=2)
 
-    # 2. Map han che -> giai phap
+    # ===== 2. Han che -> cach giai quyet =====
     s = new_slide(prs, blank); added += 1
-    title(s, "Từ hạn chế đến hướng giải quyết")
-    table(s, 69, 140, 1302, [
-        ["Hạn chế của bài báo", "Hướng giải quyết của đề tài", "Bằng chứng (thí nghiệm)"],
-        ["1. Phân tích chậm: ~40 s/mẫu, tối đa > 2 giờ", "Đặc trưng tĩnh EMBER + LightGBM; thuật toán centrality O(n) cho cây AST", "Đo chi phí từng bước (TN6), so tốc độ O(n) với NetworkX (TN1)"],
-        ["2. Chia ngẫu nhiên 80/20, chọn ngưỡng trên tập kiểm thử", "Chia theo tháng xuất hiện; chọn ngưỡng trên validation; so sánh trực tiếp với chia ngẫu nhiên", "R1 vs R2, suy giảm theo tháng, trôi ngưỡng (TN3–4)"],
-        ["3. Chỉ 7.014 script PowerShell, dữ liệu không công khai", "Mở rộng sang 750.000 tệp PE, dữ liệu công khai, có checksum", "Kiểm toán dữ liệu (TN0), SHAP + PSI, lỗi theo họ (TN6)"],
-        ["Không có cơ chế thích nghi", "Cập nhật mô hình: cộng dồn (R3) và cửa sổ trượt (R4)", "Bootstrap ghép cặp 1.000 lần (TN5)"],
-    ], [3.2, 4.2, 3.6], size=19, row_h=110)
+    title(s, "Hạn chế và cách giải quyết")
+    table(s, 69, 150, 1302, [
+        ["Hạn chế của bài báo", "Đề tài làm gì?"],
+        ["1. Phân tích chậm: ~40 giây/mẫu, có mẫu hơn 2 giờ", "Dùng đặc trưng có sẵn của tệp + mô hình LightGBM → đo lại thời gian từng bước"],
+        ["2. Chia ngẫu nhiên: dữ liệu kiểm tra lẫn cùng thời điểm với dữ liệu học → \"biết trước đề\"", "Chia theo tháng: học dữ liệu cũ, kiểm tra dữ liệu mới hơn; so sánh trực tiếp hai cách chia"],
+        ["3. Chỉ 7.014 script PowerShell, dữ liệu không công khai", "Mở rộng sang 750.000 tệp chương trình Windows (.exe, .dll), dữ liệu công khai"],
+        ["Bổ sung: mô hình không tự thích nghi", "Thử cập nhật mô hình bằng dữ liệu mới và kiểm định thống kê"],
+    ], [1, 1.15], size=22, row_h=105)
 
-    # 3. Du lieu
+    # ===== 3. Du lieu =====
     s = new_slide(prs, blank); added += 1
     title(s, "Dữ liệu: EMBER 2018")
-    st = S["stats"]
-    stat(s, 69, 140, 300, "750.000", "mẫu có nhãn, 01–12/2018")
-    stat(s, 69, 330, 300, "2.381", "đặc trưng tĩnh / tệp")
-    stat(s, 69, 520, 300, "0", "mẫu trùng SHA-256 giữa các tập", color=GREEN)
-    picture(s, FIG / "fig_data_months.png", 400, 140, w=970, h=560)
-    footnote(s, "Chỉ dùng đặc trưng JSON do EMBER công bố – không tải, không mở, không chạy tệp mã độc. Checksum SHA-256 của gói dữ liệu khớp giá trị công bố.", y=740)
+    for i, (big, lab, col) in enumerate([("750.000", "tệp có nhãn\n(lành tính / độc hại)", BLUE), ("2.381", "đặc trưng / tệp\n(kích thước, thư viện dùng...)", BLUE),
+                                        ("12 tháng", "01 → 12/2018", BLUE), ("0", "tệp trùng nhau\ngiữa các tập", GREEN)]):
+        stat(s, 69 + i * 330, 135, 305, big, lab, color=col, big_size=44)
+    table(s, 69, 340, 1302, [
+        ["Tập", "Thời gian", "Số mẫu", "Dùng để"],
+        ["Train (học)", "01–06/2018", "303.971", "Huấn luyện mô hình"],
+        ["Validation (thẩm định)", "07–08/2018", "96.846", "Chọn ngưỡng cảnh báo"],
+        ["Drift (dữ liệu mới)", "09–10/2018", "149.183", "Kiểm tra sau 3–4 tháng"],
+        ["Test (kiểm tra cuối)", "11–12/2018", "200.000", "Kiểm tra sau 5–6 tháng"],
+    ], [1.4, 1, 0.8, 1.5], size=22, row_h=64)
+    footnote(s, "Chỉ dùng đặc trưng đã trích sẵn do EMBER công bố – không tải, không mở, không chạy tệp mã độc.", y=680)
 
-    # 4. Kien truc / phuong phap
+    # ===== 4. Thuat ngu =====
     s = new_slide(prs, blank); added += 1
-    title(s, "Phương pháp: kiến trúc khung thực nghiệm")
-    picture(s, FIG / "fig_architecture.png", 69, 130, w=1302, h=440)
-    table(s, 69, 590, 1302, [
-        ["Train", "Validation", "Drift", "Test"],
-        ["01–06/2018 (303.971)", "07–08/2018 (96.846)", "09–10/2018 (149.183)", "11–12/2018 (200.000)"],
-    ], [1, 1, 1, 1], size=20, row_h=48, first_col=False)
-    footnote(s, "Mô hình: LightGBM 150 cây, 3 seed. Chỉ số chính: ROC-AUC, TPR @ FPR 0,1% và 1% (tỷ lệ phát hiện khi chỉ cho phép 0,1% / 1% báo nhầm).", y=700)
+    title(s, "Thuật ngữ sử dụng")
+    table(s, 69, 130, 1302, [
+        ["Thuật ngữ", "Ý nghĩa dễ hiểu"],
+        ["TPR (tỷ lệ phát hiện)", "Trong 100 mã độc, mô hình bắt được bao nhiêu"],
+        ["FPR (tỷ lệ báo nhầm)", "Trong 100 tệp sạch, mô hình báo nhầm bao nhiêu là mã độc"],
+        ["TPR @ FPR 1%", "Tỷ lệ bắt được mã độc khi chỉ cho phép báo nhầm 1% tệp sạch – chỉ số chính"],
+        ["AUC", "Điểm 0–1 cho khả năng xếp mã độc cao hơn tệp sạch; càng gần 1 càng tốt"],
+        ["Ngưỡng", "Mức điểm mà từ đó mô hình kết luận \"là mã độc\""],
+        ["Concept drift (trôi dữ liệu)", "Mã độc thay đổi theo thời gian khiến mô hình cũ kém dần"],
+        ["LightGBM", "Thuật toán học máy gồm nhiều cây quyết định, nhanh và chính xác"],
+        ["PSI / SHAP", "PSI: đo đặc trưng thay đổi bao nhiêu; SHAP: đo đặc trưng ảnh hưởng quyết định bao nhiêu"],
+        ["Khoảng tin cậy 95%", "Khoảng giá trị đáng tin; nếu không chứa 0 thì chênh lệch là thật, không phải ngẫu nhiên"],
+    ], [1, 2.3], size=19, row_h=62)
 
-    # 5. Cau hinh thi nghiem
+    # ===== 5. Cach lam =====
     s = new_slide(prs, blank); added += 1
-    title(s, "Thiết kế thực nghiệm")
-    table(s, 69, 140, 1302, [
-        ["Cấu hình", "Dữ liệu huấn luyện", "Mục đích"],
-        ["R1 – Baseline theo thời gian", "01–06/2018", "Đo suy giảm theo tháng, trôi ngưỡng"],
-        ["R2 – Chia ngẫu nhiên (như bài báo)", "Ngẫu nhiên từ 01–10/2018", "Đo mức \"lạc quan\" khi chia ngẫu nhiên"],
-        ["R3 – Cộng dồn", "01–08/2018", "Cập nhật bằng toàn bộ dữ liệu mới"],
-        ["R4 – Cửa sổ trượt", "03–08/2018", "Cập nhật, giữ kích thước dữ liệu"],
-    ], [3.4, 2.8, 4.2], size=21, row_h=62)
-    for i, (big, lab) in enumerate([("3 seed", "mỗi cấu hình, báo cáo trung bình ± độ lệch chuẩn"),
-                                    ("1.000", "lần bootstrap → khoảng tin cậy 95%, kiểm định ghép cặp"),
-                                    ("27", "kiểm thử tự động (pytest) đều đạt")]):
-        stat(s, 69 + i * 444, 490, 414, big, lab, big_size=44)
+    title(s, "Cách thực hiện")
+    steps = [("1", "Làm sạch", "Bỏ mẫu chưa có nhãn, kiểm tra trùng lặp"),
+             ("2", "Chia theo tháng", "Học tháng cũ, kiểm tra tháng mới"),
+             ("3", "Huấn luyện", "LightGBM, chạy 3 lần để lấy trung bình"),
+             ("4", "Chọn ngưỡng", "Trên tập validation, rồi giữ nguyên"),
+             ("5", "Đánh giá", "Từng tháng, so với chia ngẫu nhiên")]
+    for i, (n, h, d) in enumerate(steps):
+        x = 69 + i * 262
+        card(s, x, 150, 242, 300)
+        text(s, x, 165, 242, 80, n, size=54, color=BLUE, font=HEAD, bold=True, align=PP_ALIGN.CENTER)
+        text(s, x + 10, 255, 222, 50, f"**{h}**", size=22, align=PP_ALIGN.CENTER)
+        text(s, x + 10, 310, 222, 130, d, size=18, align=PP_ALIGN.CENTER)
+    table(s, 69, 490, 1302, [
+        ["Mô hình", "Học từ dữ liệu", "Mục đích"],
+        ["R1 – Gốc", "01–06/2018", "Đo mức suy giảm theo thời gian"],
+        ["R2 – Chia ngẫu nhiên", "Trộn ngẫu nhiên 01–10/2018", "Mô phỏng cách làm của bài báo"],
+        ["R3 / R4 – Cập nhật", "01–08 (cộng dồn) / 03–08 (cửa sổ trượt)", "Thử cập nhật bằng dữ liệu mới"],
+    ], [1, 1.5, 1.5], size=19, row_h=56)
 
-    # 6. KQ hạn chế 2 – random vs temporal
+    # ===== 6. KQ1 =====
     s = new_slide(prs, blank); added += 1
     title(s, "Kết quả 1: chia ngẫu nhiên \"biết trước đề\"")
-    picture(s, FIG / "fig_random_vs_temporal.png", 69, 125, w=1302, h=440)
-    stat(s, 69, 590, 330, pct(rs_h), "Chia ngẫu nhiên: ước lượng lúc đánh giá", big_size=44)
-    stat(s, 419, 590, 330, pct(rs_t), "Thực tế ở tháng 11–12", color=RED, big_size=44)
-    text(s, 780, 595, 590, 170, [f"TPR @ FPR 1% bị **lạc quan {100 * (rs_h - rs_t):.1f} điểm %** vì tập kiểm thử ngẫu nhiên chứa mẫu \"anh em\" với tập huấn luyện".replace(".", ",", 1),
-                                 "→ Kết quả của bài báo gốc nên hiểu là **cận trên** của hiệu năng thực tế"], size=19)
+    table(s, 69, 150, 1302, [
+        ["Cách chia dữ liệu", "Kết quả lúc kiểm tra", "Kết quả thật ở tháng 11–12", "Chênh lệch"],
+        ["Ngẫu nhiên (như bài báo)", pct(rs_h), pct(rs_t), f"−{100 * (rs_h - rs_t):.1f} điểm".replace(".", ",")],
+        ["Theo thời gian (đề tài)", pct(tb_v), pct(tb_t), f"−{100 * (tb_v - tb_t):.1f} điểm".replace(".", ",")],
+    ], [1.3, 1, 1.1, 0.8], size=24, row_h=80)
+    footnote(s, "Chỉ số: TPR @ FPR 1% (tỷ lệ bắt được mã độc khi chỉ cho phép báo nhầm 1%).", y=400)
+    for i, (h, d) in enumerate([("Vì sao lạc quan?", "Chia ngẫu nhiên làm tập kiểm tra chứa mẫu \"anh em\" cùng đợt với tập học → mô hình như được xem trước đề."),
+                               ("Ý nghĩa", "Kết quả của bài báo gốc nên hiểu là mức tốt nhất có thể, chưa phải hiệu năng khi dùng thật.")]):
+        card(s, 69 + i * 661, 460, 641, 220)
+        text(s, 89 + i * 661, 475, 601, 50, f"**{h}**", size=24, color=BLUE)
+        text(s, 89 + i * 661, 530, 601, 140, d, size=21)
 
-    # 7. KQ suy giam theo thang + troi nguong
+    # ===== 7. KQ2 =====
     s = new_slide(prs, blank); added += 1
-    title(s, "Kết quả 2: mô hình suy giảm theo thời gian")
-    picture(s, FIG / "fig_degradation_monthly.png", 69, 130, w=1302, h=470)
-    stat(s, 69, 615, 420, f"{pct(tb_v)} → {pct(tb_t)}", "TPR @ FPR 1%: validation → test", big_size=40)
-    stat(s, 510, 615, 420, f"1% → {pct(fpr_t, 2)}", "FPR thực tế khi giữ nguyên ngưỡng (trôi ngưỡng)", color=RED, big_size=40)
-    stat(s, 951, 615, 420, num(R("temporal_baseline", "test", "roc_auc"), 3), "ROC-AUC trên test: vẫn cao, che giấu suy giảm", big_size=40)
+    title(s, "Kết quả 2: mô hình kém dần theo thời gian")
+    months = ["07", "08", "09", "10", "11", "12"]
+    mrow = lambda col, f: [f(R("temporal_baseline", f"month_2018-{m}", col)) for m in months]
+    table(s, 69, 140, 1302, [
+        ["Tháng (2018)"] + [f"{m}" for m in months],
+        ["Tỷ lệ phát hiện (TPR @ FPR 1%)"] + mrow("tpr_at_fpr_0.01", pct),
+        ["Báo nhầm thực tế khi giữ ngưỡng 1%"] + mrow("fpr_at_val_thr_0.01", lambda x: pct(x, 2)),
+        ["AUC"] + mrow("roc_auc", lambda x: num(x, 3)),
+    ], [2.6, 1, 1, 1, 1, 1, 1], size=21, row_h=72)
+    stat(s, 69, 470, 420, f"{pct(tb_v)} → {pct(tb_t)}", "Tỷ lệ phát hiện: tháng 7–8 → tháng 11–12", color=RED, big_size=38)
+    stat(s, 510, 470, 420, f"1% → {pct(fpr_t, 2)}", "Báo nhầm tăng gấp đôi dù không đổi mô hình", color=RED, big_size=38)
+    stat(s, 951, 470, 420, num(R("temporal_baseline", "test", "roc_auc"), 3), "AUC vẫn cao → nhìn AUC thì không thấy suy giảm", big_size=38)
 
-    # 8. KQ cap nhat mo hinh
+    # ===== 8. KQ3 =====
     s = new_slide(prs, blank); added += 1
-    title(s, "Kết quả 3: cập nhật mô hình giảm suy giảm")
-    picture(s, FIG / "fig_update_variants.png", 69, 125, w=1302, h=440)
-    rows = [["So với R1 (điểm %)", "Δ TPR@1% drift", "Δ TPR@1% test"]]
-    for k, n in [("sliding_03_08", "R4 cửa sổ trượt"), ("cumulative_01_08", "R3 cộng dồn")]:
-        cells = [n]
-        for set_ in ("drift", "test"):
-            d = bt[set_][f"{k}_minus_baseline"]["delta_tpr_at_fpr_0.01"]
-            cells.append(f"{100 * d['point']:+.1f} [{100 * d['ci_low']:+.1f}; {100 * d['ci_high']:+.1f}]".replace(".", ","))
-        rows.append(cells)
-    table(s, 69, 585, 700, rows, [1.6, 1.8, 1.8], size=17, row_h=55)
-    sig = all(bt[st_][f"{k}_minus_baseline"]["delta_tpr_at_fpr_0.01"]["ci_low"] > 0
-              for st_ in ("drift", "test") for k in ("sliding_03_08", "cumulative_01_08"))
-    text(s, 800, 585, 570, 190, ["[khoảng tin cậy 95%], bootstrap ghép cặp 1.000 lần: " +
-                                 ("**cải thiện có ý nghĩa thống kê**" if sig else "một phần chưa có ý nghĩa thống kê"),
-                                 "R4 cùng số mẫu với R1 nhưng mới hơn 2 tháng → **cần cập nhật định kỳ**"], size=18)
+    title(s, "Kết quả 3: cập nhật mô hình giúp tốt hơn")
+    rows = [["Mô hình", "Phát hiện tháng 9–10", "Phát hiện tháng 11–12", "Cải thiện so với R1 (tháng 11–12)"]]
+    for k, n in [("temporal_baseline", "R1 – Gốc (01–06)"), ("sliding_03_08", "R4 – Cửa sổ trượt (03–08)"), ("cumulative_01_08", "R3 – Cộng dồn (01–08)")]:
+        if k == "temporal_baseline":
+            imp = "–"
+        else:
+            d = bt["test"][f"{k}_minus_baseline"]["delta_tpr_at_fpr_0.01"]
+            imp = f"+{100 * d['point']:.1f} điểm (CI 95%: {100 * d['ci_low']:.1f} – {100 * d['ci_high']:.1f})".replace(".", ",")
+        rows.append([n, pct(R(k, "drift", "tpr_at_fpr_0.01")), pct(R(k, "test", "tpr_at_fpr_0.01")), imp])
+    table(s, 69, 150, 1302, rows, [1.4, 1, 1, 1.7], size=22, row_h=80, highlight={2: GREEN, 3: GREEN})
+    for i, (h, d) in enumerate([("Có ý nghĩa thống kê", "Khoảng tin cậy 95% đều lớn hơn 0 → cải thiện là thật, không phải may mắn."),
+                               ("Dữ liệu mới quan trọng hơn dữ liệu nhiều", "R4 học cùng số lượng mẫu với R1 nhưng mới hơn 2 tháng, vẫn tốt hơn rõ rệt."),
+                               ("Đề xuất", "Cập nhật mô hình định kỳ (hằng tháng) thay vì huấn luyện một lần.")]):
+        card(s, 69 + i * 444, 500, 414, 220)
+        text(s, 89 + i * 444, 515, 374, 60, f"**{h}**", size=22, color=BLUE)
+        text(s, 89 + i * 444, 585, 374, 130, d, size=19)
 
-    # 9. SHAP / ho ma doc
-    sh, er = S["e6_shap_errors_cost"]["shap"], S["e6_shap_errors_cost"]["errors"]
+    # ===== 9. KQ4 =====
+    er = S["e6_shap_errors_cost"]["errors"]
     s = new_slide(prs, blank); added += 1
-    title(s, "Kết quả 4: vì sao mô hình suy giảm?")
-    picture(s, FIG / "fig_recall_by_family.png", 69, 130, w=1302, h=470)
-    stat(s, 69, 615, 420, f"{pct(er['test']['recall_seen_families'])} / {pct(er['test']['recall_new_families'])}",
-         "Recall họ đã gặp / họ mới (test)", big_size=38)
-    stat(s, 510, 615, 420, pct(er["test"]["share_malware_from_new_families"]), "mã độc trên test thuộc họ mới → không phải nguyên nhân chính", big_size=38)
-    stat(s, 951, 615, 420, f"ρ = {num(sh['spearman_psi_vs_importance']['rho'], 2)}", "Tương quan PSI – SHAP: chỉ theo dõi PSI là chưa đủ", big_size=38)
+    title(s, "Kết quả 4: vì sao mô hình kém đi?")
+    fams = {f["avclass"]: f for f in er["test"]["top_families"]}
+    frow = lambda n, note: [n, f"{fams[n]['n_train']:,}".replace(",", "."), f"{fams[n]['n']:,}".replace(",", "."), pct(fams[n]["recall"]), note]
+    table(s, 69, 140, 860, [
+        ["Họ mã độc", "Mẫu khi học", "Mẫu tháng 11–12", "Bắt được", "Ghi chú"],
+        frow("xtrat", "Ít mẫu khi học nhưng vẫn dễ nhận"),
+        frow("zbot", "Tăng gấp 10 lần"),
+        frow("ramnit", "Lây vào tệp sạch"),
+        frow("sality", "Lây vào tệp sạch"),
+        frow("ursnif", "Tăng gấp 33 lần"),
+    ], [1, 1, 1.1, 0.9, 1.6], size=19, row_h=85, highlight={3: RED, 4: RED})
+    stat(s, 960, 140, 410, pct(er["test"]["share_malware_from_new_families"]), "mã độc tháng 11–12 thuộc họ hoàn toàn mới → không phải nguyên nhân chính", big_size=44)
+    text(s, 960, 330, 410, 300, ["**Nguyên nhân chính:** các họ đã có nhưng ít mẫu, rồi bùng phát và thay đổi.",
+                                 "Họ **lây vào tệp sạch** (ramnit, sality) khiến tệp nhiễm trông giống tệp bình thường → khó phát hiện nhất."], size=19)
+    footnote(s, "PSI và SHAP cho thấy đặc trưng thay đổi nhiều nhất chưa chắc là đặc trưng mô hình dựa vào → cần theo dõi cả hai.", y=680)
 
-    # 10. Toc do – han che 1
+    # ===== 10. KQ5 =====
     s = new_slide(prs, blank); added += 1
     title(s, "Kết quả 5: thời gian phân tích (hạn chế 1)")
-    table(s, 69, 140, 760, [
-        ["Mỗi mẫu", "Đề tài (EMBER)", "Bài báo gốc"],
-        ["Trích / vector hóa đặc trưng", f"{num(cost['json_parse_ms_per_sample'] + cost['vectorize_ms_per_sample'], 2)} ms", "6–7 s"],
-        ["Phân tích đồ thị", "Không cần", "8–33 s (tối đa 2,4 giờ)"],
-        ["Dự đoán", f"{num(cost['predict_ms_per_sample_batch20000'], 3)} ms", "–"],
-        ["**Tổng**", f"**≈ {num(tot_ms, 2)} ms**", "**14–40 s**"],
-        ["Phần cứng", "i5, 7,7 GB RAM", "Ryzen 9, 128 GB RAM"],
-    ], [2.4, 2, 2.2], size=18, row_h=62)
-    if S.get("e1_centrality_speed"):
-        picture(s, FIG / "fig_centrality_speed.png", 860, 140, w=510, h=330)
-        e1 = S["e1_centrality_speed"]
-        text(s, 860, 480, 510, 230, ["**Thuật toán centrality O(n)** trên cây AST: kết quả trùng khớp NetworkX, "
-                                     f"nhanh hơn **~{e1['real_ast_total_centrality_s']['speedup']:.0f} lần** trên 137 AST thật",
-                                     "→ Khắc phục nút thắt ngay trong phương pháp gốc"], size=18)
-    footnote(s, "Chi phí đề tài tính từ đặc trưng JSON (không gồm bước phân tích tệp PE gốc) → so sánh phần học máy, không phải toàn hệ thống.", y=730)
+    table(s, 69, 140, 1302, [
+        ["Bước xử lý mỗi tệp", "Đề tài", "Bài báo gốc"],
+        ["Trích đặc trưng", f"{num(cost['json_parse_ms_per_sample'] + cost['vectorize_ms_per_sample'], 2)} mili-giây", "6–7 giây"],
+        ["Phân tích đồ thị", "Không cần", "8–33 giây (lâu nhất 2,4 giờ)"],
+        ["Dự đoán", f"{num(cost['predict_ms_per_sample_batch20000'], 3)} mili-giây", "Không nêu"],
+        ["**Tổng**", f"**≈ {num(tot_ms, 2)} mili-giây**", "**14–40 giây**"],
+        ["Máy tính", "Laptop i5, RAM 7,7 GB", "Ryzen 9, RAM 128 GB"],
+    ], [1.2, 1, 1.2], size=22, row_h=66, highlight={4: GREEN})
+    e1 = S.get("e1_centrality_speed")
+    if e1:
+        card(s, 69, 560, 1302, 120)
+        text(s, 89, 570, 1262, 100, f"**Bổ sung:** đề xuất cách tính độ đo đồ thị mới cho cây cú pháp (AST) – cho kết quả giống hệt cách cũ của bài báo nhưng nhanh hơn khoảng **{e1['real_ast_total_centrality_s']['speedup']:.0f} lần**.",
+             size=20, anchor=MSO_ANCHOR.MIDDLE)
+    footnote(s, "Thời gian của đề tài chưa gồm bước đọc tệp .exe gốc (vì lý do an toàn) → so sánh phần học máy.", y=700)
 
-    # 11. Doi chieu & ket luan
+    # ===== 11. Ket luan =====
     s = new_slide(prs, blank); added += 1
     title(s, "Kết luận")
     table(s, 69, 140, 1302, [
-        ["Hạn chế", "Kết quả cuối kỳ", "Đánh giá"],
-        ["1. Phân tích chậm", f"≈ {num(tot_ms, 2)} ms/mẫu so với 14–40 s; centrality O(n)", "Đã khắc phục"],
-        ["2. \"Biết trước đề\"", f"Đo được mức lạc quan {100 * (rs_h - rs_t):.1f} điểm; phát hiện trôi ngưỡng".replace(".", ","), "Đã khắc phục"],
-        ["3. Đối tượng hẹp", "750.000 tệp PE, dữ liệu công khai, tái lập được", "Đã khắc phục"],
-        ["Thích nghi theo thời gian", "Cập nhật R3/R4 cải thiện có kiểm định", "Đề xuất mới"],
-    ], [2.6, 6, 2], size=20, row_h=72, highlight={1: GREEN, 2: GREEN, 3: GREEN})
-    text(s, 69, 530, 1302, 250, [
-        "**Giới hạn:** khác dữ liệu nên không so trực tiếp con số với bài báo; chi phí chưa gồm bước phân tích tệp PE gốc; "
-        "EMBER chỉ có 12 tháng; khi kiểm tra lại, phần lớn AST tái lập giữa kỳ bị xuất thiếu (chỉ 3 nút) nên kết quả 96,43% chưa phản ánh đúng phương pháp.",
-        "**Hướng phát triển:** cập nhật định kỳ kích hoạt bởi PSI/SHAP; đánh giá dữ liệu nhiều năm (BODMAS); áp dụng centrality O(n) cho bộ PowerShell đầy đủ."],
-        size=19)
+        ["Hạn chế", "Kết quả đạt được", "Đánh giá"],
+        ["1. Phân tích chậm", f"Dưới 1 mili-giây/tệp so với 14–40 giây/script", "Đã cải thiện"],
+        ["2. \"Biết trước đề\"", f"Chỉ ra chia ngẫu nhiên lạc quan {100 * (rs_h - rs_t):.1f} điểm; báo nhầm tăng gấp đôi theo thời gian".replace(".", ","), "Đã cải thiện"],
+        ["3. Đối tượng hẹp", "750.000 tệp Windows, dữ liệu công khai, chạy lại được", "Đã cải thiện"],
+        ["Bổ sung", "Cập nhật mô hình định kỳ: +5 đến +7 điểm phát hiện", "Đề xuất mới"],
+    ], [1, 2.6, 0.8], size=21, row_h=70, highlight={1: GREEN, 2: GREEN, 3: GREEN})
+    for i, (h, d) in enumerate([("Giới hạn", "Khác dữ liệu nên không so trực tiếp con số với bài báo; EMBER chỉ có 12 tháng; kết quả tái lập giữa kỳ (96,43%) chưa chính xác do tệp AST bị xuất thiếu."),
+                               ("Hướng phát triển", "Tự động cập nhật mô hình khi phát hiện dữ liệu thay đổi; thử trên dữ liệu nhiều năm; áp dụng lại cho PowerShell khi đủ dữ liệu.")]):
+        card(s, 69 + i * 661, 520, 641, 200)
+        text(s, 89 + i * 661, 532, 601, 50, f"**{h}**", size=22, color=BLUE)
+        text(s, 89 + i * 661, 585, 601, 130, d, size=18)
 
-    # 12. Tai lieu tham khao
+    # ===== 12. Tai lieu tham khao =====
     s = new_slide(prs, blank); added += 1
     title(s, "Tài liệu tham khảo chính")
     refs = [
@@ -346,7 +384,6 @@ def main():
         "Yang, L. et al. (2021). BODMAS: An open dataset for learning based temporal analysis of PE malware. IEEE SPW. https://doi.org/10.1109/SPW53761.2021.00020",
         "Galen, C. & Steele, R. (2020). Evaluating performance maintenance and deterioration over time of ML-based malware detection models on the EMBER PE dataset. SNAMS. https://doi.org/10.1109/SNAMS52053.2020.9336538",
         "Lundberg, S. M. et al. (2020). From local explanations to global understanding with explainable AI for trees. Nature Machine Intelligence, 2. https://doi.org/10.1038/s42256-019-0138-9",
-        "Brandes, U. (2001). A faster algorithm for betweenness centrality. J. Mathematical Sociology, 25(2). https://doi.org/10.1080/0022250X.2001.9990249",
     ]
     text(s, 69, 130, 1302, 640, refs, size=20, after=14)
 

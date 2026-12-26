@@ -1,0 +1,12 @@
+2026-12-26 14:45:28,672 | INFO | Bat dau thi nghiem e4_model_comparison -> D:\DT081\artifacts\e4_model_comparison
+2026-12-26 14:46:32,951 | INFO | Chuan bi du lieu: 64.3s
+2026-12-26 14:47:55,753 | INFO | lr_l1 seed=0: 81.0s, AUC validation (mau 10.000) theo epoch: [0.9703 0.9714 0.9717 0.9719 0.972 ]
+2026-12-26 14:49:14,333 | INFO | lr_l1 seed=1: 78.5s, AUC validation (mau 10.000) theo epoch: [0.9704 0.9714 0.9717 0.9719 0.9719]
+2026-12-26 14:50:34,636 | INFO | lr_l1 seed=2: 80.3s, AUC validation (mau 10.000) theo epoch: [0.9698 0.971  0.9715 0.9718 0.9719]
+2026-12-26 14:56:32,272 | INFO | mlp seed=0: 357.6s, AUC validation (mau 10.000) theo epoch: [0.9887 0.9896 0.9897 0.9913 0.991 ]
+2026-12-26 15:02:28,252 | INFO | mlp seed=1: 355.9s, AUC validation (mau 10.000) theo epoch: [0.9886 0.9901 0.9911 0.9901 0.9904]
+2026-12-26 15:08:30,665 | INFO | mlp seed=2: 362.4s, AUC validation (mau 10.000) theo epoch: [0.9887 0.9893 0.9911 0.9912 0.9915]
+2026-12-26 15:08:41,515 | INFO | Du doan validation xong, RAM dinh 2417 MB
+2026-12-26 15:08:58,213 | INFO | Du doan drift xong, RAM dinh 2417 MB
+2026-12-26 15:09:23,963 | INFO | Du doan test xong, RAM dinh 2417 MB
+2026-12-26 15:09:23,964 | INFO | Xong.

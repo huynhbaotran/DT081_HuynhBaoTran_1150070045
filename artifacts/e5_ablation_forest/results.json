@@ -1,0 +1,98 @@
+{
+  "forest_s0": {
+    "train_s": 44.708534240722656,
+    "model_bytes": 4241641
+  },
+  "no_header_s0": {
+    "train_s": 50.48775839805603,
+    "model_bytes": 626547
+  },
+  "no_datadirectories_s0": {
+    "train_s": 49.943697452545166,
+    "model_bytes": 625646
+  },
+  "no_histogram_s0": {
+    "train_s": 49.33319926261902,
+    "model_bytes": 623814
+  },
+  "no_imports_s0": {
+    "train_s": 51.405171155929565,
+    "model_bytes": 618531
+  },
+  "no_strings_s0": {
+    "train_s": 49.733623027801514,
+    "model_bytes": 625403
+  },
+  "no_byteentropy_s0": {
+    "train_s": 57.84470748901367,
+    "model_bytes": 623577
+  },
+  "no_section_s0": {
+    "train_s": 59.33460831642151,
+    "model_bytes": 626070
+  },
+  "forest_s1": {
+    "train_s": 53.32484221458435,
+    "model_bytes": 4242302
+  },
+  "no_header_s1": {
+    "train_s": 60.66447639465332,
+    "model_bytes": 626210
+  },
+  "no_datadirectories_s1": {
+    "train_s": 59.7335991859436,
+    "model_bytes": 625768
+  },
+  "no_histogram_s1": {
+    "train_s": 59.843921184539795,
+    "model_bytes": 623594
+  },
+  "no_imports_s1": {
+    "train_s": 59.61698842048645,
+    "model_bytes": 618577
+  },
+  "no_strings_s1": {
+    "train_s": 59.205551624298096,
+    "model_bytes": 624955
+  },
+  "no_byteentropy_s1": {
+    "train_s": 61.039467334747314,
+    "model_bytes": 623221
+  },
+  "no_section_s1": {
+    "train_s": 60.102214336395264,
+    "model_bytes": 625588
+  },
+  "forest_s2": {
+    "train_s": 52.82775330543518,
+    "model_bytes": 4243536
+  },
+  "no_header_s2": {
+    "train_s": 59.31151747703552,
+    "model_bytes": 626625
+  },
+  "no_datadirectories_s2": {
+    "train_s": 58.61548733711243,
+    "model_bytes": 625946
+  },
+  "no_histogram_s2": {
+    "train_s": 59.16647815704346,
+    "model_bytes": 623970
+  },
+  "no_imports_s2": {
+    "train_s": 60.75578737258911,
+    "model_bytes": 618627
+  },
+  "no_strings_s2": {
+    "train_s": 59.26214361190796,
+    "model_bytes": 625115
+  },
+  "no_byteentropy_s2": {
+    "train_s": 60.485588788986206,
+    "model_bytes": 623484
+  },
+  "no_section_s2": {
+    "train_s": 59.270179271698,
+    "model_bytes": 625630
+  }
+}

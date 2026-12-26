@@ -16,10 +16,10 @@ configs/default.json      cấu hình chung: đường dẫn, seed, tham số Li
 src/dt081/                mã dùng chung (dữ liệu, metric, centrality O(n), L-moments, log)
 scripts/                  tải, giải nén (kiểm tra SHA-256), vector hóa EMBER
 experiments/              mỗi thí nghiệm một script, ghi kết quả vào artifacts/<tên>/
-tests/                    27 kiểm thử pytest (đơn vị và âm tính)
-report/                   báo cáo Word và mã dựng báo cáo (report/build)
+tests/                    31 kiểm thử pytest (đơn vị và âm tính)
+report/build/             mã dựng báo cáo Word và slide (tệp .docx nộp riêng)
 legacy/                   mã giữa kỳ, giữ nguyên để đối chiếu
-artifacts/                kết quả: dự đoán, mô hình, JSON, log, hình (không đưa vào git)
+artifacts/                kết quả: mô hình, JSON, CSV, log, hình (hình trong báo cáo: artifacts/report_v2; tệp .npy/.joblib lớn không đưa vào git)
 ```
 
 ## Chạy lại từ đầu
@@ -48,14 +48,24 @@ python -m venv .venv
    | `experiments\e0_data_audit.py` | Checksum, metadata, kiểm tra trùng SHA, thống kê | khoảng 1 phút |
    | `experiments\e1_centrality_speed.py` | (Bổ trợ) Centrality O(n) so với NetworkX | khoảng 6 phút |
    | `experiments\e3_ember_temporal.py` | R1–R4 × 3 seed, đánh giá theo tháng, ngưỡng, bootstrap | khoảng 60 phút |
+   | `experiments\e4_model_comparison.py` | Logistic L1 và mạng nơ-ron × 3 seed, cùng cách chia với R1 | khoảng 24 phút |
+   | `experiments\e5_ablation_forest.py` | Rừng ngẫu nhiên và bỏ từng nhóm đặc trưng × 3 seed | khoảng 22 phút |
    | `experiments\e6_shap_errors_cost.py` | Chi phí, SHAP + PSI, phân tích lỗi theo họ | khoảng 5 phút |
    | `experiments\e7_figures_tables.py` | Vẽ hình và lập `artifacts/report/summary.json` | dưới 1 phút |
+   | `experiments\e8_calibration_threshold.py` | Hiệu chỉnh xác suất, cập nhật ngưỡng, bootstrap so sánh (cần e3, e4, e5) | khoảng 3 phút |
+   | `experiments\e10_lightgbm_capacity.py` | LightGBM 150, 300, 600, 1.000 cây × 3 seed | khoảng 12 phút |
+   | `experiments\e11_compare_mlp_lightgbm.py` | So LightGBM với mạng nơ-ron theo họ mã độc (cần e3, e4, e10) | khoảng 1 phút |
+   | `experiments\e9_report_figures.py` | Hình cho báo cáo 7 phần (cần e7, e8, e10) | dưới 1 phút |
+
+   Thời gian của e4 và e5 đo khi hai lệnh chạy cùng lúc. Mã TN1 đến TN8 trong báo cáo tương ứng với: TN1 = e0, TN2 = e3, TN3 = e4 và e5, TN4 = e5, TN5 = e6, TN6 = e8, TN7 = e10 và e11, TN8 = e6 và e1.
+
+   Demo: `scripts\demo_predict.py 6 1` chấm điểm 6 mẫu và in lý do.
 
    Mỗi lệnh chạy theo dạng `.venv\Scripts\python <tên script>`.
 
 4. **Báo cáo** (cần Node.js):
    ```powershell
-   cd report\build; npm install; node build_report.js
+   cd report\build; npm install; node build_report_v2.js
    ```
 
 Mỗi thư mục `artifacts/<thí nghiệm>/` chứa `run.log`, `config_snapshot.json` và `environment.json`, đủ để biết kết quả được tạo bằng cấu hình và phiên bản thư viện nào.
